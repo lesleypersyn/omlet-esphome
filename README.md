@@ -61,6 +61,11 @@ The package provides:
    VCC. Soldering a 3-pin header is the tidy way, but for a one-off flash you can just push three header pins (or
    the stripped ends of the jumper wires) into the holes and lean them to one side so they press against the
    plating; that is enough contact for the few seconds it takes.
+
+   Any adapter with 3.3 V logic works, for example a CP2102, CH340 or FT232RL board. Many CH340 and FT232 boards
+   have a 3.3 V / 5 V jumper: set it to 3.3 V before connecting, as 5 V logic on RX-I can damage the ESP32-S3.
+   Only TX, RX and GND are used; DTR and RTS are not connected, so download mode is entered with the buttons in
+   step 2.
 2. Hold RESET, press RESTART (or apply power), release RESET.
 3. Back up the stock flash before anything else:
    ```
