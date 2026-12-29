@@ -57,8 +57,7 @@ void OmletDoor::setup() {
     this->position = COVER_CLOSED;
   }
 
-  const uint32_t key = this->get_object_id_hash() ^ CAL_PREF_SALT;
-  this->cal_pref_ = global_preferences->make_preference<CalibrationData>(key, true);
+  this->cal_pref_ = this->make_entity_preference<CalibrationData>(CAL_PREF_SALT, true);
   CalibrationData cal{};
   if (this->cal_pref_.load(&cal)) {
     if (this->open_duration_ == 0) {
